@@ -147,32 +147,32 @@ sequenceDiagram
 To maintain Domain-Driven Design (DDD), the app maps local `SwiftData` models to Network `DTOs` (Data Transfer Objects). This prevents database migrations from breaking API compatibility and vice-versa.
 
 ### `Pet` (SwiftData Model) -> `PetDTO` (Backend)
-| SwiftData Property | Type | Backend DTO Field | Description |
-|--------------------|------|-------------------|-------------|
-| `id` | UUID | `id` (String) | Unique identifier for the pet |
-| `ownerId` | UUID? | `ownerId` (String) | ID of the user who owns the pet |
-| `name` | String | `name` | Pet's name |
-| `species` | String | `species` | "Cat", "Dog", etc. |
-| `breed` | String | `breed` | Breed name |
-| `birthDate` | Date | `birthDate` | Date of birth for age calculation |
-| `currentWeight`| Double?| `currentWeight`| Weight in kg (default 4.0 if nil)|
-| `avatarData` | Data? | `avatarData` | Binary image data for the avatar|
+| SwiftData Property | Type | Backend DTO Field | Source | Description |
+|--------------------|------|-------------------|--------|-------------|
+| `id` | UUID | `id` (String) | Backend (UUID) | Unique identifier for the pet |
+| `ownerId` | UUID? | `ownerId` (String) | System (JWT Session) | ID of the user who owns the pet |
+| `name` | String | `name` | User Input | Pet's name |
+| `species` | String | `species` | User Input | "Cat", "Dog", etc. |
+| `breed` | String | `breed` | User Input | Breed name |
+| `birthDate` | Date | `birthDate` | User Input | Date of birth for age calculation |
+| `currentWeight`| Double?| `currentWeight`| User Input | Weight in kg (default 4.0 if nil)|
+| `avatarData` | Data? | `avatarData` | User Input (Camera/Gallery) | Binary image data for the avatar|
 
 ### `WaterLog` (SwiftData Model)
-| SwiftData Property | Type | Description |
-|--------------------|------|-------------|
-| `id` | UUID | Unique identifier for the log |
-| `date` | Date | Timestamp of when water was given |
-| `amount` | Int | Amount of water in **ml** |
-| `pet` | Pet? | Relationship link back to the Pet model |
+| SwiftData Property | Type | Source | Description |
+|--------------------|------|--------|-------------|
+| `id` | UUID | System (Auto-generated) | Unique identifier for the log |
+| `date` | Date | System (Current Time) | Timestamp of when water was given |
+| `amount` | Int | User Input (+ Buttons) | Amount of water in **ml** |
+| `pet` | Pet? | System (Active Pet State) | Relationship link back to the Pet model |
 
 ### `LitterLog` (SwiftData Model)
-| SwiftData Property | Type | Description |
-|--------------------|------|-------------|
-| `id` | UUID | Unique identifier for the log |
-| `date` | Date | Timestamp of the event |
-| `type` | String | "pee", "poop", "vomit" |
-| `status` | String | Describes quality (e.g. "normal", "diarrhea") |
-| `amount` | Int | (Optional) Size metric if applicable |
-| `notes` | String | User provided custom description |
-| `pet` | Pet? | Relationship link back to the Pet model |
+| SwiftData Property | Type | Source | Description |
+|--------------------|------|--------|-------------|
+| `id` | UUID | System (Auto-generated) | Unique identifier for the log |
+| `date` | Date | User Input / System Time | Timestamp of the event |
+| `type` | String | User Input (Picker) | "pee", "poop", "vomit" |
+| `status` | String | User Input (Picker) | Describes quality (e.g. "normal", "diarrhea") |
+| `amount` | Int | User Input (Slider) | (Optional) Size metric if applicable |
+| `notes` | String | User Input (Text Field) | User provided custom description |
+| `pet` | Pet? | System (Active Pet State) | Relationship link back to the Pet model |
