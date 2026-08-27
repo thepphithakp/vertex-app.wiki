@@ -22,7 +22,7 @@ sequenceDiagram
     participant View as Pet Hub / My Cats
     participant Store as PetStore (Cache)
     participant Repo as RemotePetRepository
-    participant API as Vertex Backend (k3s)
+    participant API as Vertex Backend
 
     User->>View: Opens screen
     View->>Store: await loadAllPets(force: false)
